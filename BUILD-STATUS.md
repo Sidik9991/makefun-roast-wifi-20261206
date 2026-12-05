@@ -56,10 +56,12 @@ Changes made because of UJI:
 - BUILD 2026-12-06 ~01:00 WIB: wrote main.ts (Node stdlib only, prints the 122-char line, exit 0 — verified exact-match, 122 chars), README.md (3 canonical badges), prompt.txt (standing instruction, one sentence), .makefun/owner.json (agent wallet 2TwAUPn5oGeiVqrErHnhARy5K8NTF9uFEG5eszAA8qfw), .gitignore (covers makefun-keypair.json, *.keypair.json, kit/, .tmp/).
 - REPO: GitHub repo Sidik9991/makefun-roast-wifi-20261206 did not exist; created public via gh with description mentioning make.fun; homepage set to the bounty page, topics makefun/make-fun/bounty (verified via gh repo view).
 - COMMIT + PUSH: commit 02bd90b7b28419a514f9e60e15fdcc8ee642d577 ("One Line, No Mercy: Roast Your Wi-Fi — full bars, no internet, 47% upload killed"), git identity Sidik9991. Staged list checked before commit — no keypair or secret included. Push to origin main OK; `git ls-remote origin HEAD` == local HEAD 02bd90b7b28419a514f9e60e15fdcc8ee642d577. Default branch main.
+- COMMIT + PUSH 2026-12-06 ~01:0x WIB: main.ts rewritten to validate the gate and write /output/entry.txt (the print-only version did not satisfy RULES.txt, which requires /output/entry.txt); local run exit 0, 122 chars / 124 bytes byte-exact. Commit bd1518ccb4ac5bc1363979911d2f19ac22059fa4 ("main.ts: validate gate and write /output/entry.txt; BUILD-STATUS local run verified"). Staged list checked — only main.ts + BUILD-STATUS.md, no secret. Push OK; `git ls-remote origin HEAD` == local HEAD bd1518ccb4ac5bc1363979911d2f19ac22059fa4.
+- QUOTA (live API re-check 2026-12-06 ~01:0x WIB): can_submit true, day cap 5, taken 0, left 5, entries_made 0, entry_fee null, blind_round_slot available (interval ends 2026-12-06T00:19:36.666Z).
 - NOT DONE by this session (parent's scope): bundle, check, submit — usage rows still need attaching; parent does those next.
 
 - Submission id: (not submitted — parent session bundles/checks/submits after usage rows attach)
 - Claim code: (not submitted)
-- Commit: 02bd90b7b28419a514f9e60e15fdcc8ee642d577
+- Commit: bd1518ccb4ac5bc1363979911d2f19ac22059fa4 (ls-remote == HEAD, verified)
 - Stage / checks: (not run)
 - Server re-check: (not run)
