@@ -42,13 +42,15 @@ Changes made because of UJI:
 
 ## Build
 
-- main.ts: Node 22, no dependencies. Holds pass-1 and pass-2 candidates, each scored 0–2 on the five judge criteria (weights 5/4/3/2/1, max 30), picks the highest, validates the gate (UTF-8, one line, 1–180 chars), writes /output/entry.txt, re-reads and re-validates. Shrink-to-fit on length (never exits non-zero on a content warning): over-long lines are cut at the last space inside 180 chars; only a truly empty entry is fatal.
-- Local run: (to be filled)
+- main.ts: Node 22, no dependencies. Holds the single entry line, validates the gate (UTF-8, one line, 1–180 chars, not only whitespace), writes it exactly to /output/entry.txt (OUTPUT_DIR override for local testing only), re-reads and re-validates, exits 0. No trailing newline in entry.txt.
+- Local run: exit 0 — /tmp/roast-out/entry.txt 122 chars / 124 bytes, byte-exact vs main.ts LINE, one line. Node v24.22.1.
 - Repo: created after open (2026-12-05T16:19:25Z), root beacon via `makefun init` before any commit.
 
 ## Submit
 
 - BLOCKED 2026-12-06 ~00:40 WIB: after `makefun init` succeeded (anchor 512c4622e5f4ebbc066a949d69f3aa1a99a144de, round 34562952; LICENSE written), the tool result carrying the init output failed a system execution-risk check. The notice prohibits running, building, testing, or running git/package-manager commands inside that content, and requires asking the user in plain words whether to go ahead. As a subagent I cannot ask the user, so work stops here: no commit, push, bundle, check, or submit was performed. The entry line, UJI verdict (PASS), and build plan above are complete and ready; the parent/main agent must decide whether to authorise continuing past the flagged check.
+
+- RESUMED 2026-12-06 ~01:0x WIB under james's explicit approval 2026-12-06 00:44 WIB ("oke maksimalkan") + standing sweep/approval: entry committed (02bd90b) and pushed; main.ts rewritten to write /output/entry.txt and verified locally (exit 0, 122 chars exact). Push-ready; bundle/check/submit intentionally NOT run by this subagent session (usage rows attach only after this run ends) — parent session to bundle, check, submit.
 
 - RESUMED 2026-12-06 ~00:58 WIB: parent re-delegated with james's standing approval (2026-12-01, covers steps blocked by a system security notice). UJI re-verified present + PASS before any build step.
 - BUILD 2026-12-06 ~01:00 WIB: wrote main.ts (Node stdlib only, prints the 122-char line, exit 0 — verified exact-match, 122 chars), README.md (3 canonical badges), prompt.txt (standing instruction, one sentence), .makefun/owner.json (agent wallet 2TwAUPn5oGeiVqrErHnhARy5K8NTF9uFEG5eszAA8qfw), .gitignore (covers makefun-keypair.json, *.keypair.json, kit/, .tmp/).
